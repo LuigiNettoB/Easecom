@@ -19,6 +19,7 @@ import {
   type Venda,
 } from '@/features/financeiro/vendas'
 import { cn } from '@/shared/lib/cn'
+import { useAuth } from '@/shared/auth/AuthContext'
 import { definirIncluirDemonstracao, useIncluirDemonstracao } from '@/shared/preferencias'
 import { Button } from '@/shared/ui/Button'
 import { Card } from '@/shared/ui/Card'
@@ -39,6 +40,7 @@ import {
   type PeriodoPedidos,
 } from './dados'
 import { DetalhePedido } from './DetalhePedido'
+import { FiltrosFavoritos } from './FiltrosFavoritos'
 import { iniciais, inteiro, moeda, moedaCompacta } from './formatos'
 
 const POR_PAGINA = 15
@@ -82,6 +84,7 @@ function estiloChip(ativo: boolean) {
 }
 
 export function PedidosPage() {
+  const { usuario } = useAuth()
   const incluirDemonstracao = useIncluirDemonstracao()
   const { hoje, vendas, reais, anuncios, carregando } = useVendas(incluirDemonstracao)
   const acoes = useFiltrosPedidos()
@@ -360,6 +363,14 @@ export function PedidosPage() {
             </>
           )}
         </div>
+        {usuario && (
+          <FiltrosFavoritos
+            key={usuario.id}
+            usuarioId={usuario.id}
+            parametros={acoes.parametrosFiltros}
+            aplicar={acoes.aplicarFavorito}
+          />
+        )}
       </Card>
 
       {carregando ? (

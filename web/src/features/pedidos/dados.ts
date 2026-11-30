@@ -21,6 +21,15 @@ export const ORDENACOES_PEDIDOS = {
 } as const
 export type OrdenacaoPedidos = keyof typeof ORDENACOES_PEDIDOS
 
+const CHAVES_FILTROS = ['periodo', 'q', 'status', 'canal', 'pagamento', 'ordem', 'atrasados']
+
+function copiarFiltros(origem: URLSearchParams, destino: URLSearchParams) {
+  for (const chave of CHAVES_FILTROS) {
+    destino.delete(chave)
+    origem.getAll(chave).forEach((valor) => destino.append(chave, valor))
+  }
+}
+
 export const ORDEM_STATUS: StatusVenda[] = ['pago', 'enviado', 'entregue', 'devolvido', 'cancelado']
 
 export type FiltrosPedidos = {
@@ -65,8 +74,13 @@ export function useFiltrosPedidos() {
   const definir = (chave: string, valor: string) =>
     atualizar((p) => (valor ? p.set(chave, valor) : p.delete(chave)))
 
+  const parametrosFiltros = new URLSearchParams()
+  copiarFiltros(params, parametrosFiltros)
   return {
     filtros,
+    parametrosFiltros: parametrosFiltros.toString(),
+    aplicarFavorito: (parametros: string) =>
+      atualizar((p) => copiarFiltros(new URLSearchParams(parametros), p)),
     pagina: Math.max(Number(params.get('pagina')) || 1, 1),
     definirPagina: (pagina: number) =>
       setParams(
