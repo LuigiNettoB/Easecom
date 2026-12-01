@@ -43,9 +43,9 @@ export function Painel({
   className?: string
 }) {
   return (
-    <Card className={cn('flex flex-col p-5', className)}>
+    <Card className={cn('flex min-w-0 flex-col p-4 sm:p-5', className)}>
       <div className="mb-4 flex items-start justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <h2 className="text-base font-semibold text-[#00305c]">{titulo}</h2>
           {subtitulo && <p className="mt-0.5 text-xs text-muted-foreground">{subtitulo}</p>}
         </div>
@@ -122,10 +122,12 @@ export function GraficoRitmo({ pontos, horaAtual }: { pontos: PontoRitmo[]; hora
   const [ref, largura] = useLargura<HTMLDivElement>()
   const [ativo, setAtivo] = useState<number | null>(null)
 
-  const esquerda = 64
-  const direita = 74 // espaço para os rótulos diretos no fim das linhas
+  // ajusta margens laterais do gráfico para telas pequenas
+  const compacto = largura > 0 && largura < 420
+  const esquerda = compacto ? 48 : 64
+  const direita = compacto ? 52 : 74 // espaço para os rótulos diretos no fim das linhas
   const topoPlot = 10
-  const altura = 270
+  const altura = compacto ? 210 : 270
   const larguraPlot = Math.max(largura - esquerda - direita, 0)
   const maximo = Math.max(...pontos.map((p) => Math.max(p.hoje ?? 0, p.tipico)))
   const { topo, passo } = escalaBonita(maximo)
@@ -377,7 +379,7 @@ export function EditorMeta({ meta, onSalvar }: { meta: number; onSalvar: (meta: 
   }
   return (
     <form
-      className="flex items-center gap-1.5"
+      className="flex flex-wrap items-center gap-1.5"
       onSubmit={(evento) => {
         evento.preventDefault()
         const valor = Number(rascunho.replace(/\./g, '').replace(',', '.'))
@@ -481,8 +483,8 @@ export function MapaDeCalor({ matriz }: { matriz: number[][] }) {
       : RAMPA[Math.min(Math.floor((valor / maximo) * RAMPA.length), RAMPA.length - 1)]
 
   return (
-    <div>
-      <div className="overflow-x-auto">
+    <div className="min-w-0">
+      <div className="w-full overflow-x-auto pb-1">
         <table className="w-full border-separate border-spacing-[3px] text-xs">
           <thead>
             <tr>
@@ -545,8 +547,8 @@ export function ProdutoDestaque({
       className="group flex flex-1 flex-col gap-4 focus-visible:outline-none"
       to={`/catalogo/${encodeURIComponent(produto.id)}`}
     >
-      <div className="flex gap-4">
-        <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-lg border border-border bg-white">
+      <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
+        <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-border bg-white sm:h-28 sm:w-28">
           <img
             alt=""
             className="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105"

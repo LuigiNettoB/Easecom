@@ -19,6 +19,8 @@ import {
   BellIcon,
   ChevronDoubleLeftIcon,
   ChevronDoubleRightIcon,
+  Bars3Icon,
+  XMarkIcon,
 } from '@heroicons/react/24/outline'
 
 const ITENS_MENU = [
@@ -58,6 +60,8 @@ function salvarMenuRecolhido(recolhido: boolean) {
 export function Layout() {
   const { usuario, sair } = useAuth()
   const [recolhido, setRecolhido] = useState(lerMenuRecolhido)
+  // controla a abertura do menu lateral em telas menores
+  const [menuMobileAberto, setMenuMobileAberto] = useState(false)
   const notificacoes = useNotificacoes()
 
   function alternarMenu() {
@@ -70,16 +74,36 @@ export function Layout() {
   const IconeAlternar = recolhido ? ChevronDoubleRightIcon : ChevronDoubleLeftIcon
 
   return (
-    <div className="flex min-h-screen ">
+    <div className="flex min-h-screen overflow-x-hidden">
+      {/* fundo escuro para fechar o menu no celular */}
+      {menuMobileAberto && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+          onClick={() => setMenuMobileAberto(false)}
+        />
+      )}
+
       <aside
         className={cn(
-          'sticky top-0 flex h-screen shrink-0 flex-col overflow-y-auto overflow-x-hidden border-r border-border bg-[#00305c] p-4 transition-[width] duration-200',
-          recolhido ? 'w-[72px]' : 'w-60',
+          'fixed inset-y-0 left-0 z-50 flex h-screen shrink-0 flex-col overflow-y-auto overflow-x-hidden border-r border-border bg-[#00305c] p-4 transition-all duration-200 md:sticky md:top-0 md:z-auto md:translate-x-0',
+          menuMobileAberto ? 'translate-x-0' : '-translate-x-full',
+          recolhido ? 'w-60 md:w-[72px]' : 'w-60',
         )}
       >
-        <div className={cn('mb-6 flex items-center gap-2', recolhido && 'justify-center')}>
-          <img src="../public/icone_carrinho.png" alt="" className="h-7 w-7 shrink-0" />
-          {!recolhido && <p className="text-lg text-white font-semibold">Easecom</p>}
+        <div className={cn('mb-6 flex items-center justify-between gap-2', recolhido && 'md:justify-center')}>
+          <div className="flex items-center gap-2">
+            <img src="../public/icone_carrinho.png" alt="" className="h-7 w-7 shrink-0" />
+            <p className={cn('text-lg text-white font-semibold', recolhido && 'md:hidden')}>Easecom</p>
+          </div>
+          <button
+            aria-label="Fechar menu"
+            className="rounded-md p-1 text-white/80 hover:bg-white/10 hover:text-white md:hidden"
+            onClick={() => setMenuMobileAberto(false)}
+            type="button"
+          >
+            <XMarkIcon className="h-6 w-6" />
+          </button>
         </div>
 
         <nav aria-label="Menu principal" className="flex flex-col gap-1">
@@ -91,11 +115,12 @@ export function Layout() {
                 key={item.rota}
                 to={item.rota}
                 end={item.rota === '/'}
+                onClick={() => setMenuMobileAberto(false)}
                 title={recolhido ? item.rotulo : undefined}
                 className={({ isActive }) =>
                   cn(
                     'flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm text-white font-medium hover:text-black hover:bg-green-300',
-                    recolhido && 'justify-center px-0',
+                    recolhido && 'md:justify-center md:px-0',
                     isActive && 'bg-green-500 text-black',
                   )
                 }
@@ -103,12 +128,17 @@ export function Layout() {
                 <span className="relative">
                   <Icone className="h-5 w-5 shrink-0" />
                   {item.rota === '/notificacoes' && recolhido && notificacoes.naoLidas > 0 && (
-                    <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-[#85FA51] ring-2 ring-[#00305c]" />
+                    <span className="absolute -right-1 -top-1 hidden h-2.5 w-2.5 rounded-full bg-[#85FA51] ring-2 ring-[#00305c] md:block" />
                   )}
                 </span>
-                <span className={cn(recolhido && 'sr-only')}>{item.rotulo}</span>
-                {item.rota === '/notificacoes' && !recolhido && notificacoes.naoLidas > 0 && (
-                  <span className="ml-auto rounded-full bg-[#85FA51] px-1.5 text-xs font-bold text-[#00305c]">
+                <span className={cn(recolhido && 'md:sr-only')}>{item.rotulo}</span>
+                {item.rota === '/notificacoes' && notificacoes.naoLidas > 0 && (
+                  <span
+                    className={cn(
+                      'ml-auto rounded-full bg-[#85FA51] px-1.5 text-xs font-bold text-[#00305c]',
+                      recolhido && 'md:hidden',
+                    )}
+                  >
                     {notificacoes.naoLidas > 99 ? '99+' : notificacoes.naoLidas}
                   </span>
                 )}
@@ -121,7 +151,7 @@ export function Layout() {
           aria-expanded={!recolhido}
           aria-label={recolhido ? 'Expandir menu' : 'Recolher menu'}
           className={cn(
-            'mt-auto flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300',
+            'mt-auto hidden items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300 md:flex',
             recolhido && 'justify-center px-0',
           )}
           onClick={alternarMenu}
@@ -133,14 +163,24 @@ export function Layout() {
         </button>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col ">
-        <header className="flex items-center justify-between border-b border-border px-6 py-4">
-          <div>
-            <p className="text-sm font-medium">{usuario?.nome}</p>
-            <p className="text-xs text-muted-foreground">{usuario?.vendedor.nome}</p>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex items-center justify-between gap-2 border-b border-border px-4 py-3 md:px-6 md:py-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <button
+              aria-label="Abrir menu"
+              className="rounded-md border border-border p-1.5 text-foreground hover:bg-muted md:hidden"
+              onClick={() => setMenuMobileAberto(true)}
+              type="button"
+            >
+              <Bars3Icon className="h-5 w-5" />
+            </button>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-medium">{usuario?.nome}</p>
+              <p className="truncate text-xs text-muted-foreground">{usuario?.vendedor.nome}</p>
+            </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 md:gap-3">
             <SinoNotificacoes notificacoes={notificacoes} />
             <Button variant="outline" size="sm" onClick={sair}>
               Sair
@@ -148,7 +188,7 @@ export function Layout() {
           </div>
         </header>
 
-        <main className="flex-1 p-6">
+        <main className="flex-1 p-4 md:p-6">
           <Outlet />
         </main>
       </div>

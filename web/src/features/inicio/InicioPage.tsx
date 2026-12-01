@@ -133,9 +133,9 @@ export function InicioPage() {
   }
 
   return (
-    <section className="grid gap-4 xl:grid-cols-12">
+    <section className="grid min-w-0 gap-4 xl:grid-cols-12">
       {/* Destaque do dia */}
-      <div className="relative overflow-hidden rounded-lg bg-[#00305c] p-6 text-white shadow-sm xl:col-span-8">
+      <div className="relative min-w-0 overflow-hidden rounded-lg bg-[#00305c] p-4 text-white shadow-sm sm:p-6 xl:col-span-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-[#85FA51]/15 blur-3xl"
@@ -151,14 +151,16 @@ export function InicioPage() {
               {primeiraMaiuscula(dataExtensa.format(hoje))}
             </span>
             <Link
-              className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-white/80 hover:bg-white/15"
+              className="inline-flex max-w-full items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-white/80 hover:bg-white/15"
               title="Suas vendas reais do Mercado Livre são poucas; o painel completa com um histórico de demonstração."
               to="/financeiro"
             >
-              <InformationCircleIcon className="h-3.5 w-3.5" />
-              {incluirDemonstracao
-                ? `${reais.length} vendas reais + dados de demonstração`
-                : `Somente as ${reais.length} vendas reais`}
+              <InformationCircleIcon className="h-3.5 w-3.5 shrink-0" />
+              <span className="leading-snug">
+                {incluirDemonstracao
+                  ? `${reais.length} vendas reais + dados de demonstração`
+                  : `Somente as ${reais.length} vendas reais`}
+              </span>
             </Link>
           </div>
 
@@ -220,14 +222,14 @@ export function InicioPage() {
             ))}
           </dl>
 
-          <nav aria-label="Atalhos" className="flex flex-wrap gap-2">
+          <nav aria-label="Atalhos" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {ATALHOS.map(({ rota, rotulo, icone: Icone }) => (
               <Link
-                className="inline-flex items-center gap-2 rounded-md bg-white/10 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-[#85FA51] hover:text-[#00305c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#85FA51]"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-white/10 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-[#85FA51] hover:text-[#00305c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#85FA51] sm:justify-start"
                 key={rota}
                 to={rota}
               >
-                <Icone className="h-4 w-4" />
+                <Icone className="h-4 w-4 shrink-0" />
                 {rotulo}
               </Link>
             ))}
@@ -236,8 +238,8 @@ export function InicioPage() {
       </div>
 
       {/* Meta do mês */}
-      <Card className="flex flex-col p-5 xl:col-span-4">
-        <div className="mb-2 flex items-start justify-between gap-3">
+      <Card className="flex min-w-0 flex-col p-4 sm:p-5 xl:col-span-4">
+        <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
           <div>
             <h2 className="text-base font-semibold text-[#00305c]">Meta do mês</h2>
             <p className="mt-0.5 text-xs text-muted-foreground">
@@ -246,7 +248,7 @@ export function InicioPage() {
           </div>
           <EditorMeta meta={meta} onSalvar={definirMeta} />
         </div>
-        <div className="flex flex-1 items-center gap-5">
+        <div className="flex flex-1 flex-col items-center gap-4 sm:flex-row sm:gap-5">
           <div className="relative shrink-0">
             <AnelMeta fracao={fracaoMeta} fracaoEsperada={mes.fracaoDecorrida} />
             <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -256,7 +258,7 @@ export function InicioPage() {
               <span className="text-[11px] text-muted-foreground">da meta</span>
             </div>
           </div>
-          <dl className="flex flex-col gap-2.5 text-sm">
+          <dl className="grid w-full grid-cols-2 gap-2.5 text-sm sm:flex sm:w-auto sm:flex-col">
             <div>
               <dt className="text-xs text-muted-foreground">Faturado</dt>
               <dd className="font-semibold text-[#00305c]">{moeda.format(mes.faturamento)}</dd>
@@ -265,7 +267,7 @@ export function InicioPage() {
               <dt className="text-xs text-muted-foreground">Meta</dt>
               <dd className="font-semibold text-[#00305c]">{moeda.format(meta)}</dd>
             </div>
-            <div>
+            <div className="col-span-2">
               <dt className="text-xs text-muted-foreground">Projeção no ritmo atual</dt>
               <dd className="font-semibold text-[#00305c]">{moedaCompacta.format(mes.projecao)}</dd>
             </div>
@@ -286,7 +288,7 @@ export function InicioPage() {
       {/* Ritmo de hoje */}
       <Painel
         acao={<LinkPainel para="/financeiro">Ver financeiro</LinkPainel>}
-        className="xl:col-span-8"
+        className="min-w-0 xl:col-span-8"
         subtitulo={`Faturamento acumulado ao longo do dia — uma ${nomeDoDia.format(hoje)} típica fecha em ${moeda.format(ritmo.tipicoDiaInteiro)}`}
         titulo="Ritmo de hoje"
       >
@@ -295,7 +297,7 @@ export function InicioPage() {
 
       {/* Pendências */}
       <Painel
-        className="xl:col-span-4"
+        className="min-w-0 xl:col-span-4"
         subtitulo="O que precisa da sua atenção agora"
         titulo="Pendências"
       >
@@ -304,7 +306,7 @@ export function InicioPage() {
 
       {/* Produto destaque */}
       <Painel
-        className="xl:col-span-4"
+        className="min-w-0 xl:col-span-4"
         subtitulo="Mais vendido nos últimos 7 dias"
         titulo="Produto destaque"
       >
@@ -319,7 +321,7 @@ export function InicioPage() {
 
       {/* Mapa de calor */}
       <Painel
-        className="xl:col-span-8"
+        className="min-w-0 xl:col-span-8"
         subtitulo={
           calor.pico.valor > 0 ? (
             <>
@@ -341,7 +343,7 @@ export function InicioPage() {
       {/* Feed */}
       <Painel
         acao={<LinkPainel para="/pedidos">Ver pedidos</LinkPainel>}
-        className="xl:col-span-8"
+        className="min-w-0 xl:col-span-8"
         subtitulo="Últimos acontecimentos nas suas vendas"
         titulo="Atividade recente"
       >
@@ -351,7 +353,7 @@ export function InicioPage() {
       {/* Canais */}
       <Painel
         acao={<LinkPainel para="/canais">Gerenciar</LinkPainel>}
-        className="xl:col-span-4"
+        className="min-w-0 xl:col-span-4"
         subtitulo="Integrações com marketplaces"
         titulo="Seus canais"
       >
