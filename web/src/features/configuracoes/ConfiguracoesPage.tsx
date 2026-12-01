@@ -106,14 +106,14 @@ function Bloco({
     <Card className="overflow-hidden">
       <div
         className={cn(
-          'border-b border-border px-6 py-4',
+          'border-b border-border px-4 py-3.5 sm:px-6 sm:py-4',
           acento && 'border-l-4 border-l-[#85FA51]',
         )}
       >
         <h2 className="text-base font-semibold text-[#00305c]">{titulo}</h2>
         {descricao && <p className="mt-0.5 text-sm text-muted-foreground">{descricao}</p>}
       </div>
-      <div className="p-6">{children}</div>
+      <div className="p-4 sm:p-6">{children}</div>
     </Card>
   )
 }
@@ -228,7 +228,7 @@ function SecaoPerfil() {
       <Card className="overflow-hidden">
         <button
           aria-label="Alterar banner"
-          className="group relative block h-40 w-full overflow-hidden bg-gradient-to-r from-[#005DAA] to-[#00305c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#85FA51]"
+          className="group relative block h-32 w-full overflow-hidden bg-gradient-to-r from-[#005DAA] to-[#00305c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#85FA51] sm:h-40"
           onClick={() => inputBanner.current?.click()}
           type="button"
         >
@@ -253,10 +253,10 @@ function SecaoPerfil() {
           type="file"
         />
 
-        <div className="flex flex-col gap-4 px-6 pb-6 sm:flex-row sm:items-end">
+        <div className="flex flex-col gap-3 px-4 pb-5 sm:flex-row sm:items-end sm:gap-4 sm:px-6 sm:pb-6">
           <button
             aria-label="Alterar foto de perfil"
-            className="group relative -mt-12 shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005DAA] focus-visible:ring-offset-2"
+            className="group relative -mt-12 shrink-0 self-start rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005DAA] focus-visible:ring-offset-2"
             onClick={() => inputPerfil.current?.click()}
             type="button"
           >
@@ -281,15 +281,15 @@ function SecaoPerfil() {
             ref={inputPerfil}
             type="file"
           />
-          <div className="sm:pb-1 sm:pt-4">
-            <p className="text-xl font-semibold text-[#00305c]">{usuario?.nome}</p>
+          <div className="min-w-0 sm:pb-1 sm:pt-4">
+            <p className="truncate text-xl font-semibold text-[#00305c]">{usuario?.nome}</p>
             <p className="text-sm text-muted-foreground">
               {ROTULOS_PERFIL[usuario?.perfil ?? ''] ?? usuario?.perfil} · {usuario?.vendedor.nome}
             </p>
           </div>
         </div>
         {erroFoto && (
-          <p className="mx-6 mb-6 flex items-start gap-2 rounded-md bg-red-50 px-3 py-2 text-sm text-red-800">
+          <p className="mx-4 mb-5 flex items-start gap-2 rounded-md bg-red-50 px-3 py-2 text-sm text-red-800 sm:mx-6 sm:mb-6">
             <ExclamationTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
             {erroFoto}
           </p>
@@ -300,7 +300,7 @@ function SecaoPerfil() {
         descricao="Os dados de cadastro ainda não podem ser editados por aqui."
         titulo="Dados da conta"
       >
-        <dl className="grid gap-4 sm:grid-cols-2">
+        <dl className="grid gap-3 sm:grid-cols-2 sm:gap-4">
           {[
             ['Nome', usuario?.nome],
             ['E-mail', usuario?.email],
@@ -312,7 +312,7 @@ function SecaoPerfil() {
             ],
             ['ID da conta', usuario?.id],
           ].map(([rotulo, valor]) => (
-            <div className="rounded-lg bg-muted/50 px-4 py-3" key={rotulo}>
+            <div className="min-w-0 rounded-lg bg-muted/50 px-3.5 py-3 sm:px-4" key={rotulo}>
               <dt className="text-xs text-muted-foreground">{rotulo}</dt>
               <dd
                 className={cn(
@@ -467,7 +467,7 @@ function SecaoSeguranca() {
               </p>
             )}
             <Button
-              className="self-start bg-[#005DAA] text-white hover:bg-[#00497f]"
+              className="w-full bg-[#005DAA] text-white hover:bg-[#00497f] sm:w-auto sm:self-start"
               disabled={isSubmitting}
               type="submit"
             >
@@ -497,10 +497,10 @@ function SecaoSeguranca() {
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#85FA51]/25 text-[#1f5c0a]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#85FA51]/25 text-[#1f5c0a]">
               <ComputerDesktopIcon className="h-5 w-5" />
             </span>
-            <div className="text-sm">
+            <div className="min-w-0 text-sm">
               <p className="font-medium text-[#00305c]">Sessão ativa</p>
               <p className="text-muted-foreground">
                 {inicioSessao
@@ -512,7 +512,7 @@ function SecaoSeguranca() {
             </div>
           </div>
           <Button
-            className="flex items-center gap-2"
+            className="flex w-full items-center justify-center gap-2 sm:w-auto"
             onClick={sair}
             type="button"
             variant="outline"
@@ -555,7 +555,7 @@ function SecaoLoja() {
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="meta">Meta (R$)</Label>
             <Input
-              className="w-48 focus-visible:ring-[#005DAA]"
+              className="w-full focus-visible:ring-[#005DAA] sm:w-48"
               id="meta"
               inputMode="decimal"
               onChange={(e) => setMeta(e.target.value)}
@@ -563,7 +563,10 @@ function SecaoLoja() {
               value={meta}
             />
           </div>
-          <Button className="bg-[#005DAA] text-white hover:bg-[#00497f]" type="submit">
+          <Button
+            className="w-full bg-[#005DAA] text-white hover:bg-[#00497f] sm:w-auto"
+            type="submit"
+          >
             Salvar meta
           </Button>
           {salvo && (
@@ -583,8 +586,8 @@ function SecaoLoja() {
         descricao="Sua conta do Mercado Livre tem poucas vendas reais. O histórico de demonstração deixa os painéis com tendências para explorar."
         titulo="Dados de demonstração"
       >
-        <div className="flex items-start justify-between gap-4">
-          <div className="text-sm">
+        <div className="flex items-start justify-between gap-3 sm:gap-4">
+          <div className="min-w-0 text-sm">
             <p className="font-medium text-[#00305c]">
               Incluir histórico de demonstração nos painéis
             </p>
@@ -617,16 +620,16 @@ function SecaoNotificacoes() {
           const total = n.todas.filter((item) => item.categoria === c).length
           return (
             <li
-              className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0"
+              className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0 sm:gap-4"
               key={c}
             >
-              <span className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#005DAA]/10 text-[#005DAA]">
+              <span className="flex min-w-0 items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#005DAA]/10 text-[#005DAA]">
                   <Icone className="h-4 w-4" />
                 </span>
-                <span className="text-sm">
-                  <span className="block font-medium text-[#00305c]">{CATEGORIAS[c]}</span>
-                  <span className="text-xs text-muted-foreground">
+                <span className="min-w-0 text-sm">
+                  <span className="block truncate font-medium text-[#00305c]">{CATEGORIAS[c]}</span>
+                  <span className="block text-xs text-muted-foreground">
                     {total} notificações recentes
                   </span>
                 </span>
@@ -661,31 +664,36 @@ function SecaoIntegracoes() {
     <div className="flex flex-col gap-6">
       <Bloco titulo="Marketplaces">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-4">
-            <span className="flex h-12 w-24 items-center justify-center rounded-lg border border-border bg-[#FFE600] px-2">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+            <span className="flex h-12 w-20 shrink-0 items-center justify-center rounded-lg border border-border bg-[#FFE600] px-2 sm:w-24">
               <img alt="Mercado Livre" className="max-h-7" src="/canais/mercadolivre.svg" />
             </span>
-            <div className="text-sm">
+            <div className="min-w-0 text-sm">
               <p className="font-medium text-[#00305c]">Mercado Livre</p>
               <p
                 className={cn(
-                  'flex items-center gap-1.5',
+                  'flex items-start gap-1.5 sm:items-center',
                   conectado ? 'text-[#1f5c0a]' : 'text-red-700',
                 )}
               >
                 <span
-                  className={cn('h-2 w-2 rounded-full', conectado ? 'bg-[#85FA51]' : 'bg-red-500')}
+                  className={cn(
+                    'mt-1.5 h-2 w-2 shrink-0 rounded-full sm:mt-0',
+                    conectado ? 'bg-[#85FA51]' : 'bg-red-500',
+                  )}
                 />
-                {status.isPending
-                  ? 'Verificando...'
-                  : conectado
-                    ? 'Conectado — anúncios e pedidos sincronizados'
-                    : 'Desconectado'}
+                <span>
+                  {status.isPending
+                    ? 'Verificando...'
+                    : conectado
+                      ? 'Conectado — anúncios e pedidos sincronizados'
+                      : 'Desconectado'}
+                </span>
               </p>
             </div>
           </div>
           <Link
-            className="inline-flex h-9 items-center rounded-md border border-border px-3 text-sm font-medium hover:bg-muted"
+            className="inline-flex h-9 w-full items-center justify-center rounded-md border border-border px-3 text-sm font-medium hover:bg-muted sm:w-auto"
             to="/canais"
           >
             Gerenciar canais
@@ -699,10 +707,10 @@ function SecaoIntegracoes() {
         descricao="Onde ficam as fotos de perfil e o banner."
         titulo="Armazenamento de imagens"
       >
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           As imagens são guardadas no Supabase Storage do projeto. Se o envio de fotos falhar,
           confira a chave
-          <code className="mx-1 rounded bg-muted px-1.5 py-0.5 text-xs">
+          <code className="mx-1 break-all rounded bg-muted px-1.5 py-0.5 text-xs">
             SUPABASE_SERVICE_ROLE_KEY
           </code>
           no <code className="rounded bg-muted px-1.5 py-0.5 text-xs">.env</code> do backend.
@@ -734,11 +742,12 @@ function SecaoDados() {
             className="flex items-center gap-2 rounded-md bg-muted/50 px-3 py-2 text-sm text-foreground"
             key={rotulo}
           >
-            <CheckCircleIcon className="h-4 w-4 text-[#005DAA]" /> {rotulo}
+            <CheckCircleIcon className="h-4 w-4 shrink-0 text-[#005DAA]" />
+            <span>{rotulo}</span>
           </li>
         ))}
       </ul>
-      <div className="mt-6 rounded-lg border border-red-200 bg-red-50/60 p-4">
+      <div className="mt-6 rounded-lg border border-red-200 bg-red-50/60 p-3.5 sm:p-4">
         <p className="text-sm font-medium text-red-800">Limpar preferências locais</p>
         <p className="mt-0.5 text-xs text-red-800/80">
           Apaga meta, anotações, notificações lidas e as demais preferências acima. Você continua
@@ -799,7 +808,7 @@ export function ConfiguracoesPage() {
   const atual = SECOES.find((s) => s.id === secao)!
 
   return (
-    <section className="space-y-6">
+    <section className="min-w-0 space-y-6">
       <div>
         <h1 className="text-2xl font-semibold text-[#00305c]">Configurações</h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -807,8 +816,11 @@ export function ConfiguracoesPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
-        <nav aria-label="Seções das configurações" className="lg:sticky lg:top-6 lg:self-start">
+      <div className="grid min-w-0 gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+        <nav
+          aria-label="Seções das configurações"
+          className="min-w-0 lg:sticky lg:top-6 lg:self-start"
+        >
           <ul className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0">
             {SECOES.map(({ id, rotulo, descricao, icone: Icone }) => {
               const ativo = id === secao
@@ -817,7 +829,7 @@ export function ConfiguracoesPage() {
                   <button
                     aria-current={ativo ? 'page' : undefined}
                     className={cn(
-                      'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005DAA]',
+                      'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005DAA] lg:gap-3 lg:py-2.5',
                       ativo
                         ? 'bg-[#005DAA] text-white shadow-sm'
                         : 'text-foreground hover:bg-[#85FA51]/10',
