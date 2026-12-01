@@ -63,21 +63,21 @@ export function SinoNotificacoes({
       {aberto && (
         <div
           aria-label="Notificações recentes"
-          className="absolute right-0 top-full z-40 mt-2 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-lg border border-border bg-background shadow-xl"
+          className="absolute -right-14 top-full z-40 mt-2 w-[min(19.5rem,calc(100vw-1.5rem))] overflow-hidden rounded-lg border border-border bg-background shadow-xl sm:right-0 sm:w-96"
           role="dialog"
         >
-          <div className="flex items-center justify-between border-b border-border px-4 py-3">
+          <div className="flex items-center justify-between gap-2 border-b border-border px-3.5 py-2.5 sm:px-4 sm:py-3">
             <p className="text-sm font-semibold text-[#00305c]">
               Notificações
               {n.naoLidas > 0 && (
-                <span className="ml-2 text-xs font-normal text-muted-foreground">
+                <span className="ml-1.5 text-xs font-normal text-muted-foreground sm:ml-2">
                   {n.naoLidas} não lidas
                 </span>
               )}
             </p>
             {n.naoLidas > 0 && (
               <button
-                className="text-xs font-medium text-[#005DAA] hover:underline"
+                className="shrink-0 text-xs font-medium text-[#005DAA] hover:underline"
                 onClick={() => n.marcarTodasLidas(n.visiveis.map((item) => item.id))}
                 type="button"
               >
@@ -85,7 +85,7 @@ export function SinoNotificacoes({
               </button>
             )}
           </div>
-          <div className="max-h-[26rem] divide-y divide-border overflow-y-auto">
+          <div className="max-h-72 divide-y divide-border overflow-y-auto sm:max-h-[26rem]">
             {n.carregando ? (
               <p className="px-4 py-8 text-center text-sm text-muted-foreground">Carregando...</p>
             ) : previa.length === 0 ? (
